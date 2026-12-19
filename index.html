@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTMLLearn MN/EN — Learn HTML in Mongolian & English</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            htmlbrand: {
+              50: '#fff5f0',
+              100: '#ffe6d9',
+              200: '#ffc8ad',
+              400: '#f57c4b',
+              500: '#f06529',
+              600: '#e34f26',
+              700: '#c43e19',
+              800: '#9e3214',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Prevent flash of wrong theme before body renders -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('htmllearn_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS: Light & Dark Theme CSS Custom Properties
+       ===================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-muted: #f1f5f9;
+      --bg-header: rgba(255, 255, 255, 0.95);
+      --border-color: #e2e8f0;
+      --border-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --code-bg: #0f172a;
+      --code-text: #f1f5f9;
+      --scrollbar-thumb: #cbd5e1;
+      --scrollbar-dark: #475569;
+      --bi-mn-bg: rgba(255, 245, 240, 0.85);
+      --bi-mn-border: #ffc8ad;
+      --bi-en-bg: #f8fafc;
+      --bi-en-border: #e2e8f0;
+      --hint-bg: rgba(255, 251, 235, 0.9);
+      --hint-border: #fde68a;
+      --hint-text: #78350f;
+      --preview-frame-bg: #f1f5f9;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-surface-muted: #1e293b;
+      --bg-header: rgba(15, 23, 42, 0.92);
+      --border-color: #263348;
+      --border-subtle: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --code-bg: #070b14;
+      --code-text: #e2e8f0;
+      --scrollbar-thumb: #334155;
+      --scrollbar-dark: #475569;
+      --bi-mn-bg: rgba(227, 79, 38, 0.16);
+      --bi-mn-border: rgba(240, 101, 41, 0.45);
+      --bi-en-bg: rgba(30, 41, 59, 0.65);
+      --bi-en-border: #334155;
+      --hint-bg: rgba(120, 53, 15, 0.25);
+      --hint-border: rgba(217, 119, 6, 0.45);
+      --hint-text: #fde68a;
+      --preview-frame-bg: #0f172a;
+    }
+
+    html {
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .code-font {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Smooth theme transitions */
+    header, footer, section > div, aside button, input, select, textarea {
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Semantic Dark-Mode Overrides for Tailwind utility classes */
+    [data-theme="dark"] header {
+      background-color: var(--bg-header) !important;
+      border-color: var(--border-color) !important;
+    }
+    [data-theme="dark"] footer {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-color) !important;
+    }
+    [data-theme="dark"] .bg-white {
+      background-color: var(--bg-surface) !important;
+    }
+    [data-theme="dark"] .bg-slate-50 {
+      background-color: var(--bg-page) !important;
+    }
+    [data-theme="dark"] .bg-slate-100 {
+      background-color: var(--bg-surface-muted) !important;
+    }
+    [data-theme="dark"] .bg-slate-200 {
+      background-color: #283548 !important;
+    }
+    [data-theme="dark"] .border-slate-100 {
+      border-color: var(--border-subtle) !important;
+    }
+    [data-theme="dark"] .border-slate-200,
+    [data-theme="dark"] .border-slate-300 {
+      border-color: var(--border-color) !important;
+    }
+    [data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+      border-color: var(--border-subtle) !important;
+    }
+    [data-theme="dark"] .text-slate-900 {
+      color: var(--text-primary) !important;
+    }
+    [data-theme="dark"] .text-slate-800 {
+      color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .text-slate-700 {
+      color: var(--text-body) !important;
+    }
+    [data-theme="dark"] .text-slate-600 {
+      color: #94a3b8 !important;
+    }
+    [data-theme="dark"] .text-slate-500 {
+      color: #8496af !important;
+    }
+    [data-theme="dark"] .text-slate-400 {
+      color: #64748b !important;
+    }
+    [data-theme="dark"] .text-htmlbrand-700,
+    [data-theme="dark"] .text-htmlbrand-600 {
+      color: #ff9466 !important;
+    }
+    [data-theme="dark"] .bg-htmlbrand-50 {
+      background-color: rgba(227, 79, 38, 0.18) !important;
+    }
+    [data-theme="dark"] .border-htmlbrand-100,
+    [data-theme="dark"] .border-htmlbrand-200 {
+      border-color: rgba(240, 101, 41, 0.4) !important;
+    }
+    [data-theme="dark"] .hover\:bg-slate-50:hover {
+      background-color: #172033 !important;
+    }
+    [data-theme="dark"] .hover\:bg-slate-100:hover {
+      background-color: #1e293b !important;
+    }
+    [data-theme="dark"] .hover\:bg-slate-200:hover {
+      background-color: #2c3a4f !important;
+    }
+    [data-theme="dark"] .bg-amber-50\/70,
+    [data-theme="dark"] .bg-amber-50 {
+      background-color: var(--hint-bg) !important;
+    }
+    [data-theme="dark"] .border-amber-200,
+    [data-theme="dark"] .border-amber-300 {
+      border-color: var(--hint-border) !important;
+    }
+    [data-theme="dark"] .text-amber-900,
+    [data-theme="dark"] .text-amber-800 {
+      color: var(--hint-text) !important;
+    }
+    [data-theme="dark"] .bg-white\/90 {
+      background-color: rgba(17, 24, 39, 0.88) !important;
+    }
+    [data-theme="dark"] .bg-emerald-50 {
+      background-color: rgba(16, 185, 129, 0.16) !important;
+    }
+    [data-theme="dark"] .border-emerald-200 {
+      border-color: rgba(16, 185, 129, 0.4) !important;
+    }
+    [data-theme="dark"] .text-emerald-700,
+    [data-theme="dark"] .text-emerald-800,
+    [data-theme="dark"] .text-emerald-900 {
+      color: #6ee7b7 !important;
+    }
+    [data-theme="dark"] .bg-rose-50 {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+    }
+    [data-theme="dark"] .border-rose-200 {
+      border-color: rgba(244, 63, 94, 0.4) !important;
+    }
+    [data-theme="dark"] .text-rose-800,
+    [data-theme="dark"] .text-rose-900 {
+      color: #fda4af !important;
+    }
+    [data-theme="dark"] #html-editor {
+      background-color: var(--code-bg) !important;
+      color: var(--code-text) !important;
+    }
+    [data-theme="dark"] #quiz-topic-filter {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    [data-theme="dark"] .bi-mn-card {
+      background-color: var(--bi-mn-bg) !important;
+      border-color: var(--bi-mn-border) !important;
+    }
+    [data-theme="dark"] .bi-en-card {
+      background-color: var(--bi-en-bg) !important;
+      border-color: var(--bi-en-border) !important;
+    }
+    [data-theme="dark"] #preview-stage {
+      background-color: var(--preview-frame-bg) !important;
+    }
+
+    /* Animated Theme Toggle Icon */
+    .theme-icon-spin {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .theme-toggle-btn:hover .theme-icon-spin {
+      transform: rotate(20deg) scale(1.08);
+    }
+
+    /* Subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 9999px;
+    }
+    .dark-scroll::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-dark);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3">
+        <!-- Brand / Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-htmlbrand-500 to-htmlbrand-700 flex items-center justify-center text-white font-extrabold text-sm shadow-sm shrink-0">
+            &lt;/&gt;
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">
+              HTMLLearn <span class="text-htmlbrand-600">MN/EN</span>
+            </h1>
+            <p id="brand-subtitle" class="text-xs text-slate-500"></p>
+          </div>
+        </div>
+
+        <!-- Language Mode Switcher & Dark Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200" role="group" aria-label="Language Mode">
+            <button onclick="setLangMode('mn')" id="lang-btn-mn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              🇲🇳 Монгол
+            </button>
+            <button onclick="setLangMode('en')" id="lang-btn-en" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              🇬🇧 English
+            </button>
+            <button onclick="setLangMode('bi')" id="lang-btn-bi" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all">
+              🌐 MN + EN
+            </button>
+          </div>
+
+          <!-- Accessible Light / Dark Mode Toggle Button -->
+          <button
+            onclick="toggleTheme()"
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            class="theme-toggle-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 shadow-sm cursor-pointer"
+          >
+            <span id="theme-toggle-icon" class="theme-icon-spin flex items-center justify-center w-4 h-4"></span>
+            <span id="theme-toggle-label"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs & Progress Bar Row -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 pt-1 border-t border-slate-100">
+        <!-- Main Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" aria-label="Main Sections">
+          <button onclick="switchTab('lessons')" id="tab-lessons" type="button" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2"></button>
+          <button onclick="switchTab('sandbox')" id="tab-sandbox" type="button" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2"></button>
+          <button onclick="switchTab('quizzes')" id="tab-quizzes" type="button" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2"></button>
+          <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" type="button" class="nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2"></button>
+        </nav>
+
+        <!-- Compact Progress Tracker -->
+        <div class="flex items-center gap-4 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200 shrink-0">
+          <div class="flex-1 min-w-[120px]">
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+              <span id="progress-label"></span>
+              <span id="progress-count" class="text-htmlbrand-600">0/6</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div id="progress-bar-fill" class="h-full bg-htmlbrand-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-xs font-semibold text-slate-600">
+            <div id="best-quiz-label" class="text-[11px] text-slate-400"></div>
+            <div id="best-quiz-score" class="text-sm font-bold text-amber-600">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- SECTION 1: LESSONS -->
+    <section id="section-lessons" class="space-y-6">
+      <!-- Welcome Hero Banner -->
+      <div class="bg-gradient-to-r from-htmlbrand-700 via-htmlbrand-600 to-orange-500 rounded-2xl p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="lessons-hero"></div>
+        <button onclick="switchTab('sandbox')" id="hero-sandbox-btn" type="button" class="shrink-0 px-5 py-3 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold text-sm shadow transition-all cursor-pointer"></button>
+      </div>
+
+      <!-- Lessons Layout: Sidebar List + Active Lesson Detail -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-4 space-y-2.5" id="lesson-list-container"></aside>
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6" id="lesson-detail-container"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE HTML SANDBOX -->
+    <section id="section-sandbox" class="hidden space-y-5">
+      <!-- Sandbox Header, Templates & Quick Tag Chips -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="sandbox-header"></div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 self-start sm:self-auto">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="engine-status-text">Live HTML5 Preview</span>
+          </div>
+        </div>
+
+        <!-- Quick Starter Templates -->
+        <div>
+          <p id="templates-label" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"></p>
+          <div class="flex flex-wrap gap-2" id="template-buttons"></div>
+        </div>
+
+        <!-- Quick Tag Insert Toolbar -->
+        <div class="pt-3 border-t border-slate-100">
+          <p id="quick-tags-label" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"></p>
+          <div class="flex flex-wrap gap-1.5" id="quick-tag-buttons"></div>
+        </div>
+      </div>
+
+      <!-- Split HTML Editor & Live Browser Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <!-- Code Editor Panel -->
+        <div class="lg:col-span-6 bg-slate-900 rounded-2xl shadow-lg overflow-hidden flex flex-col border border-slate-800">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-800/90 border-b border-slate-700">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="ml-2 text-xs font-mono text-slate-300">index.html</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="copySandboxCode()" id="btn-copy-code" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-all cursor-pointer"></button>
+              <button onclick="resetSandboxCode()" id="btn-reset-code" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-all cursor-pointer"></button>
+              <button onclick="clearSandboxCode()" id="btn-clear-code" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-all cursor-pointer"></button>
+              <button onclick="renderPreview()" id="btn-run-code" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-300 hover:bg-amber-200 text-slate-900 shadow transition-all flex items-center gap-1 cursor-pointer"></button>
+            </div>
+          </div>
+          <textarea
+            id="html-editor"
+            spellcheck="false"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            class="code-font dark-scroll w-full h-96 lg:h-[460px] p-4 bg-slate-900 text-slate-100 text-sm leading-relaxed focus:outline-none resize-y flex-1"
+          ></textarea>
+          <div class="px-4 py-2 bg-slate-800/60 border-t border-slate-800 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="auto-run-checkbox" checked onchange="toggleAutoRun()" class="rounded accent-orange-500" />
+              <span id="auto-run-label"></span>
+            </label>
+            <span>Tab = 2 spaces · Ctrl+Enter</span>
+          </div>
+        </div>
+
+        <!-- Live Rendered Preview Panel -->
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-100 border-b border-slate-200">
+            <span id="preview-title" class="text-xs font-bold uppercase tracking-wider text-slate-600"></span>
+            <div class="flex items-center gap-1.5">
+              <!-- Desktop vs Mobile Width Toggle -->
+              <div class="flex items-center bg-white border border-slate-200 rounded-lg p-0.5">
+                <button onclick="setPreviewMode('desktop')" id="preview-mode-desktop" type="button" class="px-2 py-1 rounded text-xs font-semibold transition-all cursor-pointer" title="Desktop view">
+                  🖥️
+                </button>
+                <button onclick="setPreviewMode('mobile')" id="preview-mode-mobile" type="button" class="px-2 py-1 rounded text-xs font-semibold transition-all cursor-pointer" title="Mobile view">
+                  📱
+                </button>
+              </div>
+              <!-- Canvas Light / Dark Preview Backdrop -->
+              <button onclick="togglePreviewPaper()" id="preview-paper-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-all cursor-pointer"></button>
+            </div>
+          </div>
+
+          <!-- Iframe Stage -->
+          <div id="preview-stage" class="flex-1 bg-slate-100 p-3 flex justify-center items-stretch min-h-[384px] lg:min-h-[460px]">
+            <iframe
+              id="html-preview-frame"
+              title="HTML Live Preview"
+              sandbox="allow-scripts"
+              class="w-full h-full min-h-[360px] bg-white rounded-xl border border-slate-200 shadow-sm transition-all duration-300"
+            ></iframe>
+          </div>
+
+          <!-- Gentle Bilingual Tag-Balance Hint Bar -->
+          <div id="tag-checker-hint" class="hidden px-4 py-3 bg-amber-50 border-t border-amber-200 text-xs text-amber-900 space-y-0.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: QUIZZES -->
+    <section id="section-quizzes" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div id="quiz-header"></div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="quiz-topic-filter" onchange="startQuiz()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-htmlbrand-500"></select>
+          <button onclick="startQuiz()" id="btn-restart-quiz" type="button" class="px-4 py-2 rounded-xl bg-htmlbrand-600 hover:bg-htmlbrand-700 text-white text-sm font-semibold transition-all cursor-pointer"></button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8 max-w-3xl mx-auto"></div>
+    </section>
+
+    <!-- SECTION 4: CHEAT SHEET / GLOSSARY -->
+    <section id="section-cheatsheet" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div id="cheatsheet-header" class="mb-5"></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr id="cheatsheet-thead" class="border-b-2 border-slate-200 text-xs uppercase tracking-wider text-slate-500"></tr>
+            </thead>
+            <tbody id="cheatsheet-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== INLINE TOAST NOTIFICATION ==================== -->
+  <div
+    id="toast-banner"
+    class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl border border-slate-700"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500" id="footer-text"></div>
+  </footer>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /* =========================================================================
+       1. STATE & LOCAL STORAGE
+       ========================================================================= */
+    const STORAGE_KEY = 'htmllearn_mn_en_state_v1';
+    const THEME_STORAGE_KEY = 'htmllearn_theme';
+
+    let appState = {
+      lang: 'bi', // 'mn', 'en', 'bi'
+      theme: 'light', // 'light' or 'dark'
+      activeTab: 'lessons',
+      activeLessonId: 1,
+      completedLessons: [],
+      bestQuizPercent: 0,
+      lastSandboxCode: '',
+      autoRun: true,
+      previewMode: 'desktop', // 'desktop' | 'mobile'
+      previewPaperDark: false
+    };
+
+    let autoRunTimer = null;
+    let toastTimer = null;
+
+    function getInitialTheme() {
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          return savedTheme;
+        }
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+      } catch (e) {
+        console.warn('Could not read theme preference:', e);
+      }
+      return 'light';
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, appState.theme);
+      } catch (e) {
+        console.warn('Could not save theme preference:', e);
+      }
+      renderThemeToggle();
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function renderThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      const iconEl = document.getElementById('theme-toggle-icon');
+      const labelEl = document.getElementById('theme-toggle-label');
+      if (!btn || !iconEl || !labelEl) return;
+
+      const isDark = appState.theme === 'dark';
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('title', isDark
+        ? t('Switch to Light mode', 'Гэгээлэг горимд шилжих')
+        : t('Switch to Dark mode', 'Харанхуй горимд шилжих')
+      );
+
+      if (isDark) {
+        iconEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-amber-400"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>`;
+        labelEl.textContent = t('Light', 'Гэгээлэг');
+      } else {
+        iconEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-slate-600"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>`;
+        labelEl.textContent = t('Dark', 'Харанхуй');
+      }
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+      } catch (e) {
+        console.warn('Could not load localStorage:', e);
+      }
+      appState.theme = getInitialTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Could not save localStorage:', e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    /* =========================================================================
+       2. BILINGUAL HELPER FUNCTIONS
+       ========================================================================= */
+    function t(en, mn) {
+      if (appState.lang === 'en') return en;
+      if (appState.lang === 'mn') return mn;
+      return `${mn} / ${en}`;
+    }
+
+    function biBlock(en, mn) {
+      if (appState.lang === 'en') {
+        return `<p class="text-slate-700 leading-relaxed">${en}</p>`;
+      }
+      if (appState.lang === 'mn') {
+        return `<p class="text-slate-700 leading-relaxed">${mn}</p>`;
+      }
+      return `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bi-mn-card bg-htmlbrand-50/80 border border-htmlbrand-100 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-htmlbrand-700 mb-1">🇲🇳 Монгол</div>
+            <p class="text-slate-700 text-sm leading-relaxed">${mn}</p>
+          </div>
+          <div class="bi-en-card bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">🇬🇧 English</div>
+            <p class="text-slate-700 text-sm leading-relaxed">${en}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /* =========================================================================
+       3. CURRICULUM DATA: 6 BEGINNER HTML LESSONS
+       ========================================================================= */
+    const LESSONS = [
+      {
+        id: 1,
+        icon: '🏗️',
+        titleEn: 'HTML Structure & Headings',
+        titleMn: 'HTML бүтэц ба гарчиг (<h1>–<h6>)',
+        descEn: 'HTML (HyperText Markup Language) builds the structure of every webpage using tags like <h1> and <p>. Most tags have an opening tag (<tag>) and a closing tag (</tag>). Headings go from <h1> (biggest) down to <h6> (smallest). Comments start with <!-- and end with -->.',
+        descMn: 'HTML (HyperText Markup Language) нь вэб хуудасны бүтцийг <h1>, <p> зэрэг шошго (tag) ашиглан байгуулдаг. Ихэнх шошго нээх (<tag>) болон хаах (</tag>) хэсэгтэй. Гарчгийн хэмжээ <h1> (хамгийн том)-ээс <h6> (хамгийн жижиг) хүртэл байна. Тайлбарыг <!-- ... --> дотор бичнэ.',
+        code: `<!-- Энэ бол HTML тайлбар / HTML comment -->
+<h1>Сайн байна уу, HTML!</h1>
+<h2>Hello, Web Development!</h2>
+<h3>Энэ бол жижиг гарчиг</h3>
+<p>Гарчиг нь хуудасны агуулгыг тодорхой болгодог.</p>`,
+        challengeEn: 'Add an <h1> with your own name and an <h2> with your school or favorite hobby.',
+        challengeMn: '<h1> шошгоор өөрийн нэрээ, <h2> шошгоор сургууль эсвэл дуртай хоббигоо бичиж үзээрэй.',
+        hintEn: 'Write <h1>My Name</h1> on line 1 and <h2>I love coding!</h2> on line 2.',
+        hintMn: '1-р мөрөнд <h1>Миний нэр</h1>, 2-р мөрөнд <h2>Би код бичих дуртай!</h2> гэж бичээрэй.',
+        solution: `<h1>Болд / Bold</h1>
+<h2>Би вэб хөгжүүлэх дуртай!</h2>
+<p>Миний анхны вэб хуудас.</p>`
+      },
+      {
+        id: 2,
+        icon: '✍️',
+        titleEn: 'Paragraphs & Text Styling',
+        titleMn: 'Догол мөр ба текст хэлбэржүүлэх',
+        descEn: 'Use <p> for paragraphs of text. To emphasize words, wrap them in <strong> (bold) or <em> (italic). You can also highlight text with <mark>, insert a line break with <br>, or draw a divider line with <hr>.',
+        descMn: 'Энгийн текст бичихдээ <p> (догол мөр) шошго ашиглана. Үгийг тодруулахдаа <strong> (бүдүүн/тод), <em> (налуу) ашиглана. Мөн <mark> шошгоор өнгөөр тодруулж, <br> тэмдэглэгээгээр шинэ мөрөнд шилжиж, <hr> шошгоор тусгаарлагч зураас татна.',
+        code: `<h2>Миний тухай / About Me</h2>
+<p>Би <strong>HTML</strong> хэлийг сурч байгаа.</p>
+<p>Энэ нь <em>маш сонирхолтой</em> бөгөөд <mark>ойлгоход амархан</mark>!</p>
+<hr>
+<p>1-р мөр<br>2-р мөр (br ашиглав)</p>`,
+        challengeEn: 'Write a short intro paragraph containing at least one <strong> word, one <em> word, and an <hr> line below it.',
+        challengeMn: 'Дор хаяж нэг <strong> үг, нэг <em> үг агуулсан танилцуулга бичээд доор нь <hr> зураас нэмээрэй.',
+        hintEn: 'Wrap important words inside <strong>...</strong> and put <hr> after </p>.',
+        hintMn: 'Чухал үгээ <strong>...</strong> дотор, харин </p>-ийн дараа <hr> гэж бичээрэй.',
+        solution: `<p>Би <strong>Улаанбаатар</strong> хотод амьдардаг. Би <em>технологи</em> сонирхдог.</p>
+<hr>
+<p>Баярлалаа / Thank you!</p>`
+      },
+      {
+        id: 3,
+        icon: '🔗',
+        titleEn: 'Links & Images (<a>, <img>)',
+        titleMn: 'Холбоос ба зураг (<a>, <img>)',
+        descEn: 'Attributes give extra information inside an opening tag. Links use <a href="URL">Text</a>. Add target="_blank" to open in a new tab. Images use <img src="URL" alt="description"> — note that <img> does not need a closing tag!',
+        descMn: 'Атрибут нь нээх шошго дотор нэмэлт мэдээлэл өгдөг. Холбоос үүсгэхдээ <a href="URL">Текст</a> бичнэ. target="_blank" нэмбэл шинэ цонхонд нээгдэнэ. Зураг оруулахдаа <img src="URL" alt="тайлбар"> ашиглана — <img> шошгод хаах хэсэг хэрэггүй!',
+        code: `<h2>Холбоос ба Зураг</h2>
+<p>
+  <a href="https://developer.mozilla.org" target="_blank">
+    MDN Вэб гарын авлага үзэх →
+  </a>
+</p>
+<img
+  src="https://placehold.co/320x140/e34f26/ffffff?text=Hello+HTML"
+  alt="Hello HTML Banner"
+  style="border-radius: 12px; max-width: 100%;"
+/>`,
+        challengeEn: 'Create a clickable link to Wikipedia and display an image with a clear alt attribute.',
+        challengeMn: 'Wikipedia руу орох холбоос үүсгээд, alt тайлбартай зураг нэмж үзээрэй.',
+        hintEn: 'Use <a href="https://mn.wikipedia.org" target="_blank">Wikipedia</a> and <img src="..." alt="...">. ',
+        hintMn: '<a href="https://mn.wikipedia.org" target="_blank">Wikipedia</a> болон <img src="..." alt="..."> ашиглаарай.',
+        solution: `<p><a href="https://mn.wikipedia.org" target="_blank">Монгол Википедиа</a></p>
+<img src="https://placehold.co/300x120/0f172a/ffd43b?text=Ulaanbaatar" alt="Ulaanbaatar card" style="border-radius: 10px;" />`
+      },
+      {
+        id: 4,
+        icon: '📝',
+        titleEn: 'Lists (<ul>, <ol>, <li>)',
+        titleMn: 'Жагсаалт (<ul>, <ol>, <li>)',
+        descEn: 'Use <ul> (unordered list) for bullet points and <ol> (ordered list) for numbered steps. Every item inside either list goes inside an <li> (list item) tag.',
+        descMn: 'Цэгэн тэмдэгтэй жагсаалт үүсгэхэд <ul> (unordered list), дугаарласан жагсаалт үүсгэхэд <ol> (ordered list) ашиглана. Жагсаалтын мөр бүрийг заавал <li> (list item) шошго дотор бичнэ.',
+        code: `<h3>Цэгэн жагсаалт (ul)</h3>
+<ul>
+  <li>Алим / Apple</li>
+  <li>Гадил / Banana</li>
+  <li>Жүрж / Orange</li>
+</ul>
+
+<h3>Дугаарласан алхам (ol)</h3>
+<ol>
+  <li>HTML сурах</li>
+  <li>CSS сурах</li>
+  <li>Вэб хуудас хийх</li>
+</ol>`,
+        challengeEn: 'Create a numbered list (<ol>) of your top 3 favorite foods or school subjects.',
+        challengeMn: 'Өөрийн дуртай 3 хоол эсвэл хичээлээр дугаарласан жагсаалт (<ol>) хийгээрэй.',
+        hintEn: 'Put three <li>...</li> tags inside <ol>...</ol>.',
+        hintMn: '<ol>...</ol> дотор гурван <li>...</li> шошго байрлуулаарай.',
+        solution: `<h3>Дуртай хоол</h3>
+<ol>
+  <li>Бууз</li>
+  <li>Хуушуур</li>
+  <li>Цуйван</li>
+</ol>`
+      },
+      {
+        id: 5,
+        icon: '📊',
+        titleEn: 'Tables (<table>, <tr>, <th>, <td>)',
+        titleMn: 'Хүснэгт үүсгэх (<table>)',
+        descEn: 'Tables organize data into rows and columns. Wrap everything in <table>. Each row is <tr> (table row), header cells use <th> (table header), and normal data cells use <td> (table data).',
+        descMn: 'Хүснэгт нь өгөгдлийг мөр, баганаар цэгцэлж харуулдаг. Бүгдийг <table> дотор бичнэ. Мөр бүрийг <tr>, толгой нүдийг <th>, энгийн өгөгдлийн нүдийг <td> шошгоор тэмдэглэнэ.',
+        code: `<style>
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #ffe6d9; color: #9e3214; }
+</style>
+
+<table>
+  <tr>
+    <th>Өдөр / Day</th>
+    <th>Хичээл / Subject</th>
+  </tr>
+  <tr>
+    <td>Даваа / Mon</td>
+    <td>Математик / Math</td>
+  </tr>
+  <tr>
+    <td>Мягмар / Tue</td>
+    <td>Мэдээлэл зүй / IT</td>
+  </tr>
+</table>`,
+        challengeEn: 'Add one more row (<tr>) for Wednesday (Лхагва) to the schedule table.',
+        challengeMn: 'Хуваарийн хүснэгтэнд Лхагва гарагийн нэг шинэ мөр (<tr>) нэмээрэй.',
+        hintEn: 'Copy a <tr>...</tr> block and change the text inside the two <td> tags.',
+        hintMn: '<tr>...</tr> хэсгийг хуулаад доторх хоёр <td> утгыг солиорой.',
+        solution: `<style>
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  th { background: #ffe6d9; color: #9e3214; }
+</style>
+<table>
+  <tr><th>Өдөр</th><th>Хичээл</th></tr>
+  <tr><td>Даваа</td><td>Математик</td></tr>
+  <tr><td>Мягмар</td><td>Мэдээлэл зүй</td></tr>
+  <tr><td>Лхагва</td><td>Англи хэл</td></tr>
+</table>`
+      },
+      {
+        id: 6,
+        icon: '📬',
+        titleEn: 'Forms, Inputs & Buttons',
+        titleMn: 'Маягт, оролт ба товч (<form>)',
+        descEn: 'Forms let users type information and click buttons. Use <label> to name a field, <input type="text"> or <input type="email"> for text boxes, <select> for dropdown menus, and <button> for clickable actions.',
+        descMn: 'Маягт нь хэрэглэгчээс мэдээлэл авч товч дарах боломж олгодог. Талбарын нэрийг <label>, бичих хайрцгийг <input type="text">, сонголтын цэсийг <select>, товчийг <button> шошгоор хийнэ.',
+        code: `<form style="max-width: 300px;" onsubmit="event.preventDefault(); document.getElementById('msg').textContent='Илгээгдлээ! / Sent!';">
+  <label><strong>Нэр / Name:</strong></label><br>
+  <input type="text" placeholder="Нэрээ бичнэ үү..." style="width:100%; padding:6px; margin:4px 0 10px; border:1px solid #94a3b8; border-radius:6px;" /><br>
+
+  <label><strong>Анги / Grade:</strong></label><br>
+  <select style="width:100%; padding:6px; margin:4px 0 12px; border:1px solid #94a3b8; border-radius:6px;">
+    <option>8-р анги</option>
+    <option>9-р анги</option>
+    <option>10-р анги</option>
+  </select>
+
+  <button type="submit" style="background:#e34f26; color:white; border:none; padding:8px 16px; border-radius:8px; font-weight:bold; cursor:pointer;">
+    Илгээх / Submit
+  </button>
+  <p id="msg" style="color:#059669; font-weight:bold; margin-top:8px;"></p>
+</form>`,
+        challengeEn: 'Add an email input field (<input type="email">) and a placeholder message inside the form.',
+        challengeMn: 'Маягт дотор имэйл оруулах талбар (<input type="email">) болон placeholder нэмээрэй.',
+        hintEn: 'Example: <input type="email" placeholder="you@example.com" />',
+        hintMn: 'Жишээ нь: <input type="email" placeholder="name@example.com" />',
+        solution: `<form style="max-width: 300px;" onsubmit="event.preventDefault(); document.getElementById('done').textContent='Баярлалаа! / Thanks!';">
+  <label>Нэр / Name:</label><br>
+  <input type="text" placeholder="Болд" style="width:100%; padding:6px; margin:4px 0 8px; border:1px solid #94a3b8; border-radius:6px;" /><br>
+  <label>Имэйл / Email:</label><br>
+  <input type="email" placeholder="bold@example.com" style="width:100%; padding:6px; margin:4px 0 12px; border:1px solid #94a3b8; border-radius:6px;" /><br>
+  <button type="submit" style="background:#e34f26; color:white; border:none; padding:8px 16px; border-radius:8px; font-weight:bold;">Бүртгүүлэх</button>
+  <p id="done" style="color:#059669; font-weight:bold;"></p>
+</form>`
+      }
+    ];
+
+    /* =========================================================================
+       4. SANDBOX STARTER TEMPLATES & QUICK TAG CHIPS
+       ========================================================================= */
+    const TEMPLATES = [
+      {
+        id: 'profile',
+        nameEn: 'Profile Card',
+        nameMn: 'Танилцуулга карт',
+        code: `<style>
+  .card {
+    max-width: 340px;
+    margin: 12px auto;
+    padding: 20px;
+    border-radius: 16px;
+    border: 2px solid #ffe6d9;
+    background: #fff5f0;
+    color: #1e293b;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 18px;
+    background: #e34f26;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+  }
+</style>
+
+<div class="card">
+  <img src="https://placehold.co/96x96/e34f26/ffffff?text=MN" alt="Avatar" style="border-radius: 50%;" />
+  <h2>Ану / Anu</h2>
+  <p>Би <strong>HTML</strong> сурч буй <em>сурагч</em> байна!</p>
+  <a href="https://developer.mozilla.org" target="_blank" class="btn">Дэлгэрэнгүй →</a>
+</div>`
+      },
+      {
+        id: 'menu',
+        nameEn: 'Food Menu',
+        nameMn: 'Хоолны цэс',
+        code: `<h1>🥟 Монгол хоолны цэс</h1>
+<p><em>Амттай уламжлалт хоолнууд</em></p>
+<hr>
+<ul>
+  <li><strong>Бууз</strong> — 2,500₮</li>
+  <li><strong>Хуушуур</strong> — 3,000₮</li>
+  <li><strong>Цуйван</strong> — 12,000₮</li>
+</ul>
+<p><mark>Шинэхэн цай үнэгүй!</mark></p>`
+      },
+      {
+        id: 'schedule',
+        nameEn: 'Class Table',
+        nameMn: 'Хичээлийн хуваарь',
+        code: `<style>
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #e34f26; color: white; }
+  tr:nth-child(even) { background: #f8fafc; }
+</style>
+
+<h2>📅 Хичээлийн хуваарь</h2>
+<table>
+  <tr>
+    <th>Цаг</th>
+    <th>Даваа</th>
+    <th>Мягмар</th>
+  </tr>
+  <tr>
+    <td>08:00</td>
+    <td>Математик</td>
+    <td>Монгол хэл</td>
+  </tr>
+  <tr>
+    <td>09:00</td>
+    <td>Мэдээлэл зүй</td>
+    <td>Англи хэл</td>
+  </tr>
+  <tr>
+    <td>10:00</td>
+    <td>Физик</td>
+    <td>Түүх</td>
+  </tr>
+</table>`
+      },
+      {
+        id: 'form',
+        nameEn: 'Feedback Form',
+        nameMn: 'Санал хүсэлт',
+        code: `<style>
+  .box { max-width: 340px; padding: 16px; border: 1px solid #cbd5e1; border-radius: 12px; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 8px; margin: 4px 0 10px; border: 1px solid #94a3b8; border-radius: 8px; }
+  button { background: #e34f26; color: white; border: none; padding: 9px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+</style>
+
+<div class="box">
+  <h3>✉️ Санал илгээх / Feedback</h3>
+  <form onsubmit="event.preventDefault(); document.getElementById('ok').textContent='✅ Амжилттай илгээгдлээ!';">
+    <label>Нэр / Name:</label>
+    <input type="text" placeholder="Нэрээ оруулна уу" />
+    <label>Зурвас / Message:</label>
+    <textarea rows="3" placeholder="Сэтгэгдлээ бичнэ үү..."></textarea>
+    <button type="submit">Илгээх / Send</button>
+    <p id="ok" style="color: #059669; font-weight: bold;"></p>
+  </form>
+</div>`
+      },
+      {
+        id: 'styled',
+        nameEn: 'Color Buttons',
+        nameMn: 'Өнгөлөг товч',
+        code: `<style>
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  button { padding: 10px 18px; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer; }
+</style>
+
+<h2>🎨 Товч дарж өнгө солих</h2>
+<p id="status">Доорх товчнуудын нэгийг дараарай:</p>
+<div class="btn-row">
+  <button style="background:#e34f26" onclick="document.body.style.background='#fff5f0'; document.getElementById('status').textContent='Улбар шар!'">Улбар шар</button>
+  <button style="background:#2563eb" onclick="document.body.style.background='#eff6ff'; document.getElementById('status').textContent='Цэнхэр!'">Цэнхэр</button>
+  <button style="background:#059669" onclick="document.body.style.background='#ecfdf5'; document.getElementById('status').textContent='Ногоон!'">Ногоон</button>
+  <button style="background:#475569" onclick="document.body.style.background='#ffffff'; document.getElementById('status').textContent='Анхны төлөв'">Сэргээх</button>
+</div>`
+      }
+    ];
+
+    const QUICK_TAGS = [
+      { label: '<h1>', snippet: '<h1>Гарчиг / Heading</h1>\n' },
+      { label: '<p>', snippet: '<p>Догол мөр / Paragraph</p>\n' },
+      { label: '<strong>', snippet: '<strong>Тод текст</strong>' },
+      { label: '<a>', snippet: '<a href="https://example.com" target="_blank">Холбоос</a>\n' },
+      { label: '<img>', snippet: '<img src="https://placehold.co/240x110/e34f26/ffffff?text=Image" alt="Sample" />\n' },
+      { label: '<ul>', snippet: '<ul>\n  <li>Нэг</li>\n  <li>Хоёр</li>\n</ul>\n' },
+      { label: '<table>', snippet: '<table border="1" cellpadding="6">\n  <tr><th>Толгой</th><th>Утга</th></tr>\n  <tr><td>А</td><td>1</td></tr>\n</table>\n' },
+      { label: '<button>', snippet: '<button>Дарна уу</button>\n' },
+      { label: '<!-- -->', snippet: '<!-- Тайлбар / Comment -->\n' }
+    ];
+
+    /* =========================================================================
+       5. QUIZ QUESTIONS (12 Questions covering all 6 lessons)
+       ========================================================================= */
+    const QUIZ_QUESTIONS = [
+      {
+        topic: 1,
+        qEn: 'Which heading tag produces the LARGEST heading on a webpage?',
+        qMn: 'Вэб хуудас дээр аль гарчиг шошго ХАМГИЙН ТОМ харагддаг вэ?',
+        code: '',
+        options: [
+          { en: '<h6>', mn: '<h6>' },
+          { en: '<heading>', mn: '<heading>' },
+          { en: '<h1>', mn: '<h1>' },
+          { en: '<head>', mn: '<head>' }
+        ],
+        answer: 2,
+        expEn: '<h1> is the biggest and most important heading; <h6> is the smallest.',
+        expMn: '<h1> нь хамгийн том, чухал гарчиг бөгөөд <h6> нь хамгийн жижиг гарчиг юм.'
+      },
+      {
+        topic: 1,
+        qEn: 'How do you write a comment in HTML?',
+        qMn: 'HTML дээр тайлбар (comment) хэрхэн бичдэг вэ?',
+        code: '',
+        options: [
+          { en: '// comment', mn: '// тайлбар' },
+          { en: '# comment', mn: '# тайлбар' },
+          { en: '<!-- comment -->', mn: '<!-- тайлбар -->' },
+          { en: '/* comment */', mn: '/* тайлбар */' }
+        ],
+        answer: 2,
+        expEn: 'HTML comments always start with <!-- and end with -->. Browsers ignore them.',
+        expMn: 'HTML тайлбар заавал <!-- гэж эхлээд --> гэж дуусдаг. Хөтөч үүнийг дэлгэцэнд харуулахгүй.'
+      },
+      {
+        topic: 2,
+        qEn: 'Which tag is used to define a paragraph of text?',
+        qMn: 'Догол мөр текст бичихэд аль шошгыг ашигладаг вэ?',
+        code: '',
+        options: [
+          { en: '<text>', mn: '<text>' },
+          { en: '<p>', mn: '<p>' },
+          { en: '<br>', mn: '<br>' },
+          { en: '<hr>', mn: '<hr>' }
+        ],
+        answer: 1,
+        expEn: 'The <p> tag creates a paragraph block with spacing above and below.',
+        expMn: '<p> (paragraph) шошго нь текстэд дээр, доороо зайтай догол мөр үүсгэдэг.'
+      },
+      {
+        topic: 2,
+        qEn: 'Which tag inserts a single line break without creating a new paragraph?',
+        qMn: 'Шинэ догол мөр үүсгэхгүйгээр ганц мөр доошлуулах шошго аль нь вэ?',
+        code: '',
+        options: [
+          { en: '<lb>', mn: '<lb>' },
+          { en: '<break>', mn: '<break>' },
+          { en: '<br>', mn: '<br>' },
+          { en: '<em>', mn: '<em>' }
+        ],
+        answer: 2,
+        expEn: '<br> creates a line break and does not need a closing tag.',
+        expMn: '<br> (break) нь дараагийн мөр рүү шилжүүлэх бөгөөд хаах шошгогүй байдаг.'
+      },
+      {
+        topic: 3,
+        qEn: 'Which attribute sets the destination URL of a link (<a>)?',
+        qMn: 'Холбоос (<a>) хаашаа үсрэхийг ямар атрибутаар заадаг вэ?',
+        code: '<a ___="https://example.com">Visit</a>',
+        options: [
+          { en: 'src', mn: 'src' },
+          { en: 'link', mn: 'link' },
+          { en: 'href', mn: 'href' },
+          { en: 'url', mn: 'url' }
+        ],
+        answer: 2,
+        expEn: 'href (Hypertext Reference) specifies the web address a link points to.',
+        expMn: 'href атрибут нь холбоос дарахад очих вэб хаягийг тодорхойлдог.'
+      },
+      {
+        topic: 3,
+        qEn: 'Why should every <img> tag include an "alt" attribute?',
+        qMn: '<img> шошго бүрт яагаад "alt" атрибут бичих ёстой вэ?',
+        code: '<img src="cat.png" alt="Cute cat" />',
+        options: [
+          { en: 'To make the image bigger', mn: 'Зургийг томруулахын тулд' },
+          { en: 'To describe the image if it fails to load & for screen readers', mn: 'Зураг ачаалахгүй үед болон дэлгэц уншигчид тайлбар өгөхийн тулд' },
+          { en: 'To add a border', mn: 'Хүрээ зурахын тулд' },
+          { en: 'To make the image click', mn: 'Зураг дээр дардаг болгохын тулд' }
+        ],
+        answer: 1,
+        expEn: 'The alt text explains the image for visually impaired users and displays if the image URL is broken.',
+        expMn: 'alt текст нь зураг ачаалагдахгүй үед гарч ирдэг бөгөөд харааны бэрхшээлтэй хүмүүст дэлгэц уншигчаар тайлбарладаг.'
+      },
+      {
+        topic: 4,
+        qEn: 'Which tag creates a NUMBERED (ordered) list?',
+        qMn: 'ДУГААРЛАСАН жагсаалт үүсгэхэд аль шошгыг ашигладаг вэ?',
+        code: '',
+        options: [
+          { en: '<ul>', mn: '<ul>' },
+          { en: '<ol>', mn: '<ol>' },
+          { en: '<li>', mn: '<li>' },
+          { en: '<list>', mn: '<list>' }
+        ],
+        answer: 1,
+        expEn: '<ol> stands for Ordered List (1, 2, 3...), while <ul> is Unordered List (bullets).',
+        expMn: '<ol> нь дугаарласан (ordered) жагсаалт, харин <ul> нь цэгэн жагсаалт үүсгэдэг.'
+      },
+      {
+        topic: 4,
+        qEn: 'What tag wraps each individual item inside a <ul> or <ol>?',
+        qMn: '<ul> эсвэл <ol> доторх элемент бүрийг ямар шошгоор ороодог вэ?',
+        code: '<ul>\n  ___Алим___\n</ul>',
+        options: [
+          { en: '<item>', mn: '<item>' },
+          { en: '<li>', mn: '<li>' },
+          { en: '<dot>', mn: '<dot>' },
+          { en: '<td>', mn: '<td>' }
+        ],
+        answer: 1,
+        expEn: 'Every list item must be placed inside <li>...</li>.',
+        expMn: 'Жагсаалтын мөр бүрийг заавал <li>...</li> дотор бичнэ.'
+      },
+      {
+        topic: 5,
+        qEn: 'In an HTML table, which tag creates a single row?',
+        qMn: 'HTML хүснэгтэнд нэг мөр үүсгэхэд аль шошгыг ашигладаг вэ?',
+        code: '',
+        options: [
+          { en: '<tr>', mn: '<tr>' },
+          { en: '<td>', mn: '<td>' },
+          { en: '<th>', mn: '<th>' },
+          { en: '<row>', mn: '<row>' }
+        ],
+        answer: 0,
+        expEn: '<tr> stands for "table row". Inside it, you place <th> or <td> cells.',
+        expMn: '<tr> нь "table row" (хүснэгтийн мөр). Дотор нь <th> эсвэл <td> нүднүүд байрлана.'
+      },
+      {
+        topic: 5,
+        qEn: 'What is the difference between <th> and <td>?',
+        qMn: '<th> болон <td> шошгуудын ялгаа юу вэ?',
+        code: '',
+        options: [
+          { en: '<th> is for header cells (bold & centered); <td> is for normal data cells', mn: '<th> нь толгой нүд (тод); <td> нь энгийн өгөгдлийн нүд' },
+          { en: '<td> is for rows; <th> is for tables', mn: '<td> нь мөр; <th> нь хүснэгт' },
+          { en: 'There is no difference', mn: 'Ямар ч ялгаа байхгүй' },
+          { en: '<th> adds an image', mn: '<th> зураг нэмдэг' }
+        ],
+        answer: 0,
+        expEn: '<th> creates a table header cell (bold by default), while <td> holds standard cell data.',
+        expMn: '<th> нь толгой нүд бөгөөд анхдагчаар тод харагддаг, <td> нь энгийн өгөгдлийн нүд юм.'
+      },
+      {
+        topic: 6,
+        qEn: 'Which input attribute shows helpful gray hint text inside an empty box?',
+        qMn: 'Хоосон бичих талбар дотор саарал зөвлөмж текст харуулдаг атрибут аль нь вэ?',
+        code: '<input type="text" ___="Нэрээ бичнэ үү" />',
+        options: [
+          { en: 'hint', mn: 'hint' },
+          { en: 'label', mn: 'label' },
+          { en: 'placeholder', mn: 'placeholder' },
+          { en: 'alt', mn: 'alt' }
+        ],
+        answer: 2,
+        expEn: 'placeholder shows temporary hint text that disappears as soon as the user starts typing.',
+        expMn: 'placeholder нь хэрэглэгч бичиж эхлэх хүртэл талбар дотор харагдах зөвлөмж текст юм.'
+      },
+      {
+        topic: 6,
+        qEn: 'Which tag creates a clickable dropdown menu with <option> items?',
+        qMn: 'Дотор нь <option> сонголтууд бүхий унадаг цэс үүсгэх шошго аль нь вэ?',
+        code: '',
+        options: [
+          { en: '<dropdown>', mn: '<dropdown>' },
+          { en: '<select>', mn: '<select>' },
+          { en: '<menu>', mn: '<menu>' },
+          { en: '<input type="list">', mn: '<input type="list">' }
+        ],
+        answer: 1,
+        expEn: 'Use <select> containing one or more <option> elements to create a dropdown menu.',
+        expMn: 'Унадаг сонголтын цэс үүсгэхийн тулд <select> дотор <option> шошгонууд бичнэ.'
+      }
+    ];
+
+    /* =========================================================================
+       6. CHEAT SHEET / GLOSSARY DATA
+       ========================================================================= */
+    const CHEAT_SHEET = [
+      { tag: '<h1> – <h6>', en: 'Headings from largest (h1) to smallest (h6)', mn: 'Гарчиг — h1 (хамгийн том), h6 (хамгийн жижиг)', example: '<h1>Сайн уу!</h1>' },
+      { tag: '<p>', en: 'A paragraph of text', mn: 'Догол мөр текст', example: '<p>Энэ бол догол мөр.</p>' },
+      { tag: '<strong>', en: 'Important bold text', mn: 'Чухал, тодруулсан (бүдүүн) текст', example: '<p>Энэ бол <strong>тод</strong> үг.</p>' },
+      { tag: '<em>', en: 'Emphasized italic text', mn: 'Онцолсон (налуу) текст', example: '<p>Энэ бол <em>налуу</em> үг.</p>' },
+      { tag: '<mark>', en: 'Highlighted text', mn: 'Өнгөөр тодруулсан текст', example: '<p><mark>Чухал!</mark> Анхаар.</p>' },
+      { tag: '<br>', en: 'Single line break (no closing tag)', mn: 'Мөр шилжих (хаах шошгогүй)', example: '<p>1-р мөр<br>2-р мөр</p>' },
+      { tag: '<hr>', en: 'Horizontal divider line', mn: 'Тусгаарлах хэвтээ зураас', example: '<p>Дээр</p><hr><p>Доор</p>' },
+      { tag: '<a>', en: 'Hyperlink to another page or site', mn: 'Өөр хуудас руу үсрэх холбоос', example: '<a href="https://example.com" target="_blank">Дарах</a>' },
+      { tag: '<img>', en: 'Displays an image (no closing tag)', mn: 'Зураг харуулна (хаах шошгогүй)', example: '<img src="https://placehold.co/200x80/e34f26/ffffff?text=HTML" alt="HTML" />' },
+      { tag: '<ul> / <li>', en: 'Bulleted (unordered) list', mn: 'Цэгэн тэмдэгтэй жагсаалт', example: '<ul><li>Алим</li><li>Гадил</li></ul>' },
+      { tag: '<ol> / <li>', en: 'Numbered (ordered) list', mn: 'Дугаарласан жагсаалт', example: '<ol><li>Алхам 1</li><li>Алхам 2</li></ol>' },
+      { tag: '<table>', en: 'Data table with <tr>, <th>, <td>', mn: 'Хүснэгт (мөр, толгой, нүд)', example: '<table border="1" cellpadding="6"><tr><th>Нэр</th><th>Оноо</th></tr><tr><td>Болд</td><td>95</td></tr></table>' },
+      { tag: '<input>', en: 'Text box or form control', mn: 'Хэрэглэгчээс утга авах талбар', example: '<input type="text" placeholder="Нэр..." />' },
+      { tag: '<button>', en: 'Clickable button', mn: 'Дарагддаг товч', example: '<button onclick="this.textContent=\'Дарлаа!\'">Дарна уу</button>' },
+      { tag: '<div>', en: 'Block container to group elements', mn: 'Элементүүдийг бүлэглэх хайрцаг', example: '<div style="padding:12px;background:#ffe6d9;border-radius:8px;">Хайрцаг дотор</div>' },
+      { tag: '<!-- -->', en: 'Comment ignored by the browser', mn: 'Хөтөч алгасах тайлбар', example: '<!-- Тайлбар -->\n<p>Харагдах хэсэг</p>' }
+    ];
+
+    /* =========================================================================
+       7. UI RENDERING FUNCTIONS
+       ========================================================================= */
+    function renderAll() {
+      renderHeaderAndNav();
+      renderLessonsSection();
+      renderSandboxLabels();
+      renderQuizSectionHeader();
+      renderCheatSheet();
+      updateProgressUI();
+      updateTabVisibility();
+    }
+
+    function renderHeaderAndNav() {
+      document.getElementById('brand-subtitle').textContent = t(
+        'Interactive HTML for Beginners',
+        'Анхан шатны HTML сургалт'
+      );
+
+      renderThemeToggle();
+
+      ['mn', 'en', 'bi'].forEach(mode => {
+        const btn = document.getElementById(`lang-btn-${mode}`);
+        if (appState.lang === mode) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-htmlbrand-600 text-white shadow-sm transition-all cursor-pointer';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-200 transition-all cursor-pointer';
+        }
+      });
+
+      document.getElementById('tab-lessons').innerHTML = `<span>📚</span> <span>${t('Lessons', 'Хичээлүүд')}</span>`;
+      document.getElementById('tab-sandbox').innerHTML = `<span>💻</span> <span>${t('HTML Sandbox', 'Код турших')}</span>`;
+      document.getElementById('tab-quizzes').innerHTML = `<span>📝</span> <span>${t('Quizzes', 'Тест')}</span>`;
+      document.getElementById('tab-cheatsheet').innerHTML = `<span>📖</span> <span>${t('Tag Cheat Sheet', 'Шошго лавлах')}</span>`;
+
+      document.getElementById('progress-label').textContent = t('Lessons', 'Хичээл');
+      document.getElementById('best-quiz-label').textContent = t('Best Quiz', 'Шилдэг тест');
+
+      document.getElementById('footer-text').textContent = t(
+        'HTMLLearn MN/EN — Built for students learning HTML step by step.',
+        'HTMLLearn MN/EN — HTML хэлийг алхам алхмаар сурч буй сурагчдад зориулав.'
+      );
+    }
+
+    function updateProgressUI() {
+      const done = appState.completedLessons.length;
+      const total = LESSONS.length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('progress-count').textContent = `${done}/${total}`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+      document.getElementById('best-quiz-score').textContent = `${appState.bestQuizPercent}%`;
+    }
+
+    function updateTabVisibility() {
+      const tabs = ['lessons', 'sandbox', 'quizzes', 'cheatsheet'];
+      tabs.forEach(tab => {
+        const sec = document.getElementById(`section-${tab}`);
+        const btn = document.getElementById(`tab-${tab}`);
+        if (appState.activeTab === tab) {
+          sec.classList.remove('hidden');
+          btn.className = 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-bold bg-htmlbrand-600 text-white shadow-sm transition-all flex items-center gap-2 cursor-pointer';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'nav-tab whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2 cursor-pointer';
+        }
+      });
+      if (appState.activeTab === 'sandbox') {
+        renderPreview();
+      }
+    }
+
+    function setLangMode(mode) {
+      appState.lang = mode;
+      saveState();
+      renderAll();
+      renderCurrentQuizState();
+      if (appState.activeTab === 'sandbox') {
+        checkBalancedTags(document.getElementById('html-editor').value);
+      }
+    }
+
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      saveState();
+      updateTabVisibility();
+      if (tab === 'quizzes' && quizState.questions.length === 0) {
+        startQuiz();
+      }
+    }
+
+    /* =========================================================================
+       8. LESSONS SECTION RENDERING & INTERACTIONS
+       ========================================================================= */
+    function buildPreviewDocument(userHtml, darkPaper) {
+      const bg = darkPaper ? '#0f172a' : '#ffffff';
+      const fg = darkPaper ? '#f1f5f9' : '#1e293b';
+      const linkColor = darkPaper ? '#fb923c' : '#e34f26';
+      // Keep base rules minimal so student <style> tags always win
+      return `<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<base target="_blank" />
+<style>
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 16px;
+    line-height: 1.55;
+    background-color: ${bg};
+    color: ${fg};
+    word-wrap: break-word;
+  }
+  a { color: ${linkColor}; }
+  img { max-width: 100%; height: auto; }
+</style>
+</head>
+<body>
+${userHtml}
+</body>
+</html>`;
+    }
+
+    function renderLessonsSection() {
+      document.getElementById('lessons-hero').innerHTML = `
+        <h2 class="text-xl sm:text-2xl font-extrabold mb-1">
+          ${t('Build Your First Webpage with HTML!', 'HTML ашиглан анхны вэб хуудсаа хийгээрэй!')}
+        </h2>
+        <p class="text-orange-100 text-sm max-w-2xl">
+          ${t(
+            'Read simple explanations, see live results instantly, and test your knowledge with quizzes.',
+            'Энгийн тайлбар уншиж, үр дүнгээ шууд харж туршаад, тестээр мэдлэгээ шалгаарай.'
+          )}
+        </p>
+      `;
+      document.getElementById('hero-sandbox-btn').textContent = t('Open HTML Sandbox →', 'Код турших хэсэг рүү →');
+
+      // Sidebar lesson buttons
+      const listEl = document.getElementById('lesson-list-container');
+      listEl.innerHTML = LESSONS.map(lesson => {
+        const isActive = lesson.id === appState.activeLessonId;
+        const isDone = appState.completedLessons.includes(lesson.id);
+        return `
+          <button onclick="selectLesson(${lesson.id})" type="button" class="w-full text-left p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+            isActive
+              ? 'bg-htmlbrand-600 text-white border-htmlbrand-600 shadow-md'
+              : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'
+          }">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="text-xl shrink-0">${lesson.icon}</span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider ${isActive ? 'text-amber-200' : 'text-slate-400'}">
+                  ${t(`Lesson ${lesson.id}`, `Хичээл ${lesson.id}`)}
+                </div>
+                <div class="font-bold text-sm truncate">${t(lesson.titleEn, lesson.titleMn)}</div>
+              </div>
+            </div>
+            <span class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+              isDone
+                ? (isActive ? 'bg-amber-300 text-slate-900' : 'bg-emerald-100 text-emerald-700')
+                : (isActive ? 'bg-htmlbrand-500 text-white/80' : 'bg-slate-100 text-slate-400')
+            }">
+              ${isDone ? '✓' : lesson.id}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      // Active lesson detail
+      const lesson = LESSONS.find(l => l.id === appState.activeLessonId) || LESSONS[0];
+      const isDone = appState.completedLessons.includes(lesson.id);
+
+      document.getElementById('lesson-detail-container').innerHTML = `
+        <!-- Lesson Header -->
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-htmlbrand-50 text-htmlbrand-700 mb-2">
+              ${lesson.icon} ${t(`Lesson ${lesson.id} of ${LESSONS.length}`, `Хичээл ${lesson.id} / ${LESSONS.length}`)}
+            </span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+              ${t(lesson.titleEn, lesson.titleMn)}
+            </h3>
+          </div>
+          <button onclick="toggleLessonComplete(${lesson.id})" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+            isDone
+              ? 'bg-emerald-100 text-emerald-800 border border-emerald-200 hover:bg-emerald-200'
+              : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'
+          }">
+            ${isDone ? '✅ ' + t('Completed', 'Дууссан') : '⬜ ' + t('Mark Complete', 'Дууссан гэж тэмдэглэх')}
+          </button>
+        </div>
+
+        <!-- Explanation -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">${t('Explanation', 'Тайлбар')}</h4>
+          ${biBlock(lesson.descEn, lesson.descMn)}
+        </div>
+
+        <!-- Code Example + Live Result Side-by-Side -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">${t('Code Example & Live Result', 'Жишээ код ба шууд үр дүн')}</h4>
+            <button onclick="tryLessonInSandbox(${lesson.id})" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-900 font-bold text-xs shadow-sm transition-all cursor-pointer">
+              ▶ ${t('Edit in Sandbox', 'Sandbox дээр засах')}
+            </button>
+          </div>
+          <div class="grid grid-cols-1 xl:grid-cols-2 gap-3">
+            <pre class="code-font dark-scroll bg-slate-900 text-slate-100 p-4 rounded-2xl text-xs sm:text-sm overflow-x-auto leading-relaxed border border-slate-800 m-0"><code>${escapeHtml(lesson.code)}</code></pre>
+            <div class="rounded-2xl border border-slate-200 overflow-hidden bg-white flex flex-col">
+              <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                👁 ${t('Live Result', 'Үр дүн')}
+              </div>
+              <iframe
+                id="lesson-mini-preview"
+                title="Lesson Preview"
+                sandbox="allow-scripts"
+                class="w-full min-h-[190px] flex-1 bg-white border-0"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practice Challenge -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center gap-2 font-bold text-amber-900 text-sm">
+            <span>🎯</span>
+            <span>${t('Practice Challenge', 'Дадлага даалгавар')}</span>
+          </div>
+          ${biBlock(lesson.challengeEn, lesson.challengeMn)}
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="toggleReveal('lesson-hint-box')" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-semibold hover:bg-amber-100 transition-all cursor-pointer">
+              💡 ${t('Show Hint', 'Санамж харах')}
+            </button>
+            <button onclick="toggleReveal('lesson-solution-box')" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-900 text-xs font-semibold hover:bg-amber-100 transition-all cursor-pointer">
+              🔑 ${t('Show Solution', 'Хариу харах')}
+            </button>
+          </div>
+          <div id="lesson-hint-box" class="hidden bg-white/90 border border-amber-200 rounded-xl p-3 text-xs text-slate-700">
+            <strong>💡 ${t('Hint:', 'Санамж:')}</strong> ${t(lesson.hintEn, lesson.hintMn)}
+          </div>
+          <div id="lesson-solution-box" class="hidden space-y-2">
+            <pre class="code-font bg-slate-900 text-emerald-300 p-3.5 rounded-xl text-xs overflow-x-auto"><code>${escapeHtml(lesson.solution)}</code></pre>
+            <button onclick="loadCodeToSandbox(LESSONS[${lesson.id - 1}].solution)" type="button" class="text-xs font-bold text-htmlbrand-700 hover:underline cursor-pointer">
+              → ${t('Load solution in Sandbox', 'Хариуг Sandbox дээр турших')}
+            </button>
+          </div>
+        </div>
+
+        <!-- Prev / Next Lesson Buttons -->
+        <div class="flex justify-between pt-2 border-t border-slate-100">
+          <button onclick="selectLesson(${lesson.id - 1})" type="button" ${lesson.id === 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 ${lesson.id === 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-50 cursor-pointer'}">
+            ← ${t('Previous', 'Өмнөх')}
+          </button>
+          <button onclick="selectLesson(${lesson.id + 1})" type="button" ${lesson.id === LESSONS.length ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-sm font-semibold bg-htmlbrand-600 text-white ${lesson.id === LESSONS.length ? 'opacity-40 cursor-not-allowed' : 'hover:bg-htmlbrand-700 cursor-pointer'}">
+            ${t('Next Lesson', 'Дараагийн хичээл')} →
+          </button>
+        </div>
+      `;
+
+      // Populate lesson mini preview safely via srcdoc
+      const miniFrame = document.getElementById('lesson-mini-preview');
+      if (miniFrame) {
+        try {
+          miniFrame.srcdoc = buildPreviewDocument(lesson.code, false);
+        } catch (e) {
+          console.warn('Mini preview failed:', e);
+        }
+      }
+    }
+
+    function selectLesson(id) {
+      if (id < 1 || id > LESSONS.length) return;
+      appState.activeLessonId = id;
+      saveState();
+      renderLessonsSection();
+    }
+
+    function toggleLessonComplete(id) {
+      const idx = appState.completedLessons.indexOf(id);
+      if (idx === -1) {
+        appState.completedLessons.push(id);
+      } else {
+        appState.completedLessons.splice(idx, 1);
+      }
+      saveState();
+      updateProgressUI();
+      renderLessonsSection();
+    }
+
+    function toggleReveal(elementId) {
+      const el = document.getElementById(elementId);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function tryLessonInSandbox(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (lesson) {
+        loadCodeToSandbox(lesson.code);
+      }
+    }
+
+    function loadCodeToSandbox(code) {
+      const editor = document.getElementById('html-editor');
+      editor.value = code;
+      appState.lastSandboxCode = code;
+      saveState();
+      switchTab('sandbox');
+      renderPreview();
+    }
+
+    /* =========================================================================
+       9. LIVE HTML SANDBOX (Real-time iframe srcdoc + Tag Checker)
+       ========================================================================= */
+    function renderSandboxLabels() {
+      document.getElementById('sandbox-header').innerHTML = `
+        <h2 class="text-lg font-extrabold text-slate-900">${t('Live HTML Sandbox', 'HTML Код Турших Талбар')}</h2>
+        <p class="text-xs text-slate-500">${t('Type HTML (and optional <style>) on the left to see it render live on the right.', 'Зүүн талд HTML (болон хүсвэл <style>) бичээд баруун талд үр дүнгээ шууд хараарай.')}</p>
+      `;
+      document.getElementById('engine-status-text').textContent = t('Live HTML5 Preview', 'Шууд HTML5 харагч');
+      document.getElementById('templates-label').textContent = t('Starter Templates:', 'Бэлэн загварууд:');
+      document.getElementById('quick-tags-label').textContent = t('Quick Insert Tags:', 'Шошго хурдан оруулах:');
+      document.getElementById('btn-copy-code').textContent = t('Copy', 'Хуулах');
+      document.getElementById('btn-reset-code').textContent = t('Reset', 'Сэргээх');
+      document.getElementById('btn-clear-code').textContent = t('Clear', 'Цэвэрлэх');
+      document.getElementById('btn-run-code').innerHTML = `<span>▶</span> <span>${t('Run', 'Харах')}</span>`;
+      document.getElementById('auto-run-label').textContent = t('Auto-update preview', 'Шууд шинэчлэх');
+      document.getElementById('preview-title').textContent = t('Browser Preview', 'Хөтчийн урьдчилсан харагдац');
+
+      const autoBox = document.getElementById('auto-run-checkbox');
+      if (autoBox) autoBox.checked = appState.autoRun;
+
+      // Template buttons
+      document.getElementById('template-buttons').innerHTML = TEMPLATES.map(tpl => `
+        <button onclick="applyTemplate('${tpl.id}')" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-htmlbrand-50 hover:text-htmlbrand-700 border border-slate-200 transition-all cursor-pointer">
+          ${t(tpl.nameEn, tpl.nameMn)}
+        </button>
+      `).join('');
+
+      // Quick Tag insert chips
+      document.getElementById('quick-tag-buttons').innerHTML = QUICK_TAGS.map((tag, idx) => `
+        <button onclick="insertTagSnippet(${idx})" type="button" class="code-font px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-htmlbrand-50 hover:bg-htmlbrand-100 text-htmlbrand-700 border border-htmlbrand-200 transition-all cursor-pointer">
+          ${escapeHtml(tag.label)}
+        </button>
+      `).join('');
+
+      updatePreviewControlsUI();
+    }
+
+    function updatePreviewControlsUI() {
+      const desktopBtn = document.getElementById('preview-mode-desktop');
+      const mobileBtn = document.getElementById('preview-mode-mobile');
+      const paperBtn = document.getElementById('preview-paper-btn');
+      const frame = document.getElementById('html-preview-frame');
+
+      if (appState.previewMode === 'mobile') {
+        mobileBtn.className = 'px-2 py-1 rounded text-xs font-semibold bg-htmlbrand-600 text-white transition-all cursor-pointer';
+        desktopBtn.className = 'px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer';
+        frame.style.maxWidth = '360px';
+      } else {
+        desktopBtn.className = 'px-2 py-1 rounded text-xs font-semibold bg-htmlbrand-600 text-white transition-all cursor-pointer';
+        mobileBtn.className = 'px-2 py-1 rounded text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-all cursor-pointer';
+        frame.style.maxWidth = '100%';
+      }
+
+      if (paperBtn) {
+        paperBtn.textContent = appState.previewPaperDark
+          ? '☀️ ' + t('White BG', 'Цагаан дэвсгэр')
+          : '🌙 ' + t('Dark BG', 'Бараан дэвсгэр');
+      }
+    }
+
+    function setPreviewMode(mode) {
+      appState.previewMode = mode === 'mobile' ? 'mobile' : 'desktop';
+      saveState();
+      updatePreviewControlsUI();
+    }
+
+    function togglePreviewPaper() {
+      appState.previewPaperDark = !appState.previewPaperDark;
+      saveState();
+      updatePreviewControlsUI();
+      renderPreview();
+    }
+
+    function toggleAutoRun() {
+      appState.autoRun = document.getElementById('auto-run-checkbox').checked;
+      saveState();
+    }
+
+    function applyTemplate(id) {
+      const tpl = TEMPLATES.find(x => x.id === id);
+      if (!tpl) return;
+      document.getElementById('html-editor').value = tpl.code;
+      appState.lastSandboxCode = tpl.code;
+      saveState();
+      renderPreview();
+    }
+
+    function insertTagSnippet(idx) {
+      const item = QUICK_TAGS[idx];
+      if (!item) return;
+      const editor = document.getElementById('html-editor');
+      const start = editor.selectionStart || 0;
+      const end = editor.selectionEnd || 0;
+      const current = editor.value;
+      editor.value = current.substring(0, start) + item.snippet + current.substring(end);
+      const newPos = start + item.snippet.length;
+      editor.selectionStart = editor.selectionEnd = newPos;
+      editor.focus();
+      appState.lastSandboxCode = editor.value;
+      saveState();
+      renderPreview();
+    }
+
+    function resetSandboxCode() {
+      const code = TEMPLATES[0].code;
+      document.getElementById('html-editor').value = code;
+      appState.lastSandboxCode = code;
+      saveState();
+      renderPreview();
+      showToast(t('Reset to default template', 'Анхны загварыг сэргээлээ'));
+    }
+
+    function clearSandboxCode() {
+      document.getElementById('html-editor').value = '';
+      appState.lastSandboxCode = '';
+      saveState();
+      renderPreview();
+      document.getElementById('html-editor').focus();
+    }
+
+    // Copy to clipboard using execCommand (safe inside restricted iFrames)
+    function copySandboxCode() {
+      const editor = document.getElementById('html-editor');
+      if (!editor) return;
+      try {
+        editor.select();
+        editor.setSelectionRange(0, editor.value.length);
+        const ok = document.execCommand('copy');
+        if (window.getSelection) window.getSelection().removeAllRanges();
+        showToast(ok
+          ? t('HTML code copied!', 'HTML кодыг хууллаа!')
+          : t('Select text and press Ctrl+C', 'Кодоо идэвхжүүлээд Ctrl+C дарна уу')
+        );
+      } catch (e) {
+        showToast(t('Select text and press Ctrl+C', 'Кодоо идэвхжүүлээд Ctrl+C дарна уу'));
+      }
+    }
+
+    // Friendly non-blocking checker for unclosed common HTML tags
+    function checkBalancedTags(html) {
+      const hintBox = document.getElementById('tag-checker-hint');
+      if (!hintBox) return;
+
+      // Strip HTML comments & style blocks so comments/CSS don't confuse tag counting
+      const cleaned = html
+        .replace(/<!--[\s\S]*?-->/g, '')
+        .replace(/<style[\s\S]*?<\/style>/gi, '')
+        .replace(/<script[\s\S]*?<\/script>/gi, '');
+
+      const pairedTags = ['h1', 'h2', 'h3', 'p', 'div', 'ul', 'ol', 'li', 'table', 'tr', 'th', 'td', 'form', 'button', 'strong', 'em', 'a'];
+      const warnings = [];
+
+      pairedTags.forEach(tag => {
+        const openRe = new RegExp(`<${tag}(\\s[^>]*)?>`, 'gi');
+        const closeRe = new RegExp(`<\\/${tag}\\s*>`, 'gi');
+        const opens = (cleaned.match(openRe) || []).length;
+        const closes = (cleaned.match(closeRe) || []).length;
+        if (opens > closes) {
+          warnings.push(`<${tag}> → </${tag}>`);
+        }
+      });
+
+      if (warnings.length > 0) {
+        const listText = warnings.slice(0, 3).join(', ');
+        hintBox.innerHTML = `
+          <div class="font-bold">💡 ${t('Friendly Tip: Missing closing tag?', 'Зөвлөгөө: Хаах шошго дутуу байна уу?')}</div>
+          <div>${t(
+            `Check if you closed: ${escapeHtml(listText)}`,
+            `Дараах шошгуудыг хаасан эсэхээ шалгаарай: ${escapeHtml(listText)}`
+          )}</div>
+        `;
+        hintBox.classList.remove('hidden');
+      } else {
+        hintBox.classList.add('hidden');
+        hintBox.innerHTML = '';
+      }
+    }
+
+    function renderPreview() {
+      const editor = document.getElementById('html-editor');
+      const frame = document.getElementById('html-preview-frame');
+      if (!editor || !frame) return;
+
+      const userHtml = editor.value;
+      appState.lastSandboxCode = userHtml;
+      saveState();
+
+      try {
+        frame.srcdoc = buildPreviewDocument(userHtml, appState.previewPaperDark);
+      } catch (e) {
+        console.warn('Preview render error:', e);
+      }
+
+      checkBalancedTags(userHtml);
+    }
+
+    /* =========================================================================
+       10. INTERACTIVE QUIZZES
+       ========================================================================= */
+    let quizState = {
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      selectedOption: null,
+      finished: false
+    };
+
+    function renderQuizSectionHeader() {
+      document.getElementById('quiz-header').innerHTML = `
+        <h2 class="text-lg font-extrabold text-slate-900">${t('HTML Knowledge Quiz', 'HTML Мэдлэг Шалгах Тест')}</h2>
+        <p class="text-xs text-slate-500">${t('Choose a topic or test yourself on all 6 lessons.', 'Сэдвээ сонгох эсвэл бүх 6 хичээлээр тест өгөөрэй.')}</p>
+      `;
+      document.getElementById('btn-restart-quiz').textContent = t('Retake Quiz', 'Дахин өгөх');
+
+      const filterEl = document.getElementById('quiz-topic-filter');
+      const currentVal = filterEl.value || 'all';
+      filterEl.innerHTML = `
+        <option value="all">${t('All Topics (12 Qs)', 'Бүх сэдэв (12 асуулт)')}</option>
+        ${LESSONS.map(l => `<option value="${l.id}">${t(`Lesson ${l.id}: ${l.titleEn}`, `Хичээл ${l.id}: ${l.titleMn}`)}</option>`).join('')}
+      `;
+      filterEl.value = currentVal;
+    }
+
+    function startQuiz() {
+      const filterVal = document.getElementById('quiz-topic-filter').value || 'all';
+      const filtered = filterVal === 'all'
+        ? [...QUIZ_QUESTIONS]
+        : QUIZ_QUESTIONS.filter(q => String(q.topic) === String(filterVal));
+
+      quizState = {
+        questions: filtered,
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        selectedOption: null,
+        finished: false
+      };
+      renderCurrentQuizState();
+    }
+
+    function renderCurrentQuizState() {
+      const container = document.getElementById('quiz-container');
+      if (!quizState.questions.length) return;
+
+      if (quizState.finished) {
+        const total = quizState.questions.length;
+        const pct = Math.round((quizState.score / total) * 100);
+        if (pct > appState.bestQuizPercent) {
+          appState.bestQuizPercent = pct;
+          saveState();
+          updateProgressUI();
+        }
+
+        let msgEn = 'Keep practicing! Review the lessons and try again!';
+        let msgMn = 'Сайн хичээгээрэй! Хичээлээ давтаад дахин үзээрэй!';
+        let emoji = '💪';
+        if (pct >= 80) {
+          msgEn = 'Awesome job! You have a strong grasp of HTML basics!';
+          msgMn = 'Гайхалтай! Та HTML-ийн үндсийг маш сайн ойлгожээ!';
+          emoji = '🏆';
+        } else if (pct >= 50) {
+          msgEn = 'Good work! Review the cheat sheet and aim for 100%!';
+          msgMn = 'Сайн байна! Лавлахаа харж дахин оролдоод 100% авч үзээрэй!';
+          emoji = '🌟';
+        }
+
+        container.innerHTML = `
+          <div class="text-center space-y-5 py-4">
+            <div class="text-5xl">${emoji}</div>
+            <h3 class="text-2xl font-extrabold text-slate-900">${t('Quiz Complete!', 'Тест дууслаа!')}</h3>
+            <div class="inline-flex items-baseline gap-2 bg-htmlbrand-50 border border-htmlbrand-100 px-6 py-3 rounded-2xl">
+              <span class="text-4xl font-extrabold text-htmlbrand-700">${quizState.score} / ${total}</span>
+              <span class="text-lg font-bold text-htmlbrand-600">(${pct}%)</span>
+            </div>
+            <div class="max-w-lg mx-auto">${biBlock(msgEn, msgMn)}</div>
+            <button onclick="startQuiz()" type="button" class="px-6 py-3 rounded-xl bg-htmlbrand-600 hover:bg-htmlbrand-700 text-white font-bold text-sm shadow transition-all cursor-pointer">
+              🔄 ${t('Retake Quiz', 'Дахин өгөх')}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = quizState.questions[quizState.currentIndex];
+      const total = quizState.questions.length;
+      const progressPct = Math.round(((quizState.currentIndex + (quizState.answered ? 1 : 0)) / total) * 100);
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+          <span>${t(`Question ${quizState.currentIndex + 1} of ${total}`, `Асуулт ${quizState.currentIndex + 1} / ${total}`)}</span>
+          <span class="text-htmlbrand-600">${t('Score:', 'Оноо:')} ${quizState.score}</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+          <div class="h-full bg-htmlbrand-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+        </div>
+
+        <div class="mb-4">
+          ${biBlock(q.qEn, q.qMn)}
+        </div>
+
+        ${q.code ? `<pre class="code-font bg-slate-900 text-slate-100 p-4 rounded-xl text-sm mb-5 overflow-x-auto"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+
+        <div class="space-y-2.5 mb-5">
+          ${q.options.map((opt, idx) => {
+            let btnStyle = 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800';
+            if (quizState.answered) {
+              if (idx === q.answer) {
+                btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
+              } else if (idx === quizState.selectedOption) {
+                btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+              } else {
+                btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+              }
+            }
+            return `
+              <button
+                onclick="selectQuizOption(${idx})"
+                type="button"
+                ${quizState.answered ? 'disabled' : ''}
+                class="w-full text-left px-4 py-3.5 rounded-xl border-2 text-sm transition-all flex items-center justify-between ${btnStyle} ${quizState.answered ? 'cursor-default' : 'cursor-pointer'}"
+              >
+                <span><strong class="mr-2">${String.fromCharCode(65 + idx)}.</strong> ${escapeHtml(t(opt.en, opt.mn))}</span>
+                ${quizState.answered && idx === q.answer ? '<span>✅</span>' : ''}
+                ${quizState.answered && idx === quizState.selectedOption && idx !== q.answer ? '<span>❌</span>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${quizState.answered ? `
+          <div class="rounded-2xl p-4 mb-5 border ${quizState.selectedOption === q.answer ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+            <div class="font-bold text-sm mb-2 ${quizState.selectedOption === q.answer ? 'text-emerald-800' : 'text-rose-800'}">
+              ${quizState.selectedOption === q.answer ? '🎉 ' + t('Correct!', 'Зөв байна!') : '💡 ' + t('Not quite right', 'Буруу байна')}
+            </div>
+            ${biBlock(q.expEn, q.expMn)}
+          </div>
+          <div class="flex justify-end">
+            <button onclick="nextQuizQuestion()" type="button" class="px-6 py-2.5 rounded-xl bg-htmlbrand-600 hover:bg-htmlbrand-700 text-white font-bold text-sm shadow transition-all cursor-pointer">
+              ${quizState.currentIndex + 1 === total ? t('Finish Quiz', 'Дуусгах') : t('Next Question →', 'Дараагийн асуулт →')}
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function selectQuizOption(idx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.selectedOption = idx;
+      if (idx === quizState.questions[quizState.currentIndex].answer) {
+        quizState.score++;
+      }
+      renderCurrentQuizState();
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.currentIndex + 1 < quizState.questions.length) {
+        quizState.currentIndex++;
+        quizState.answered = false;
+        quizState.selectedOption = null;
+      } else {
+        quizState.finished = true;
+      }
+      renderCurrentQuizState();
+    }
+
+    /* =========================================================================
+       11. CHEAT SHEET / GLOSSARY RENDERING
+       ========================================================================= */
+    function renderCheatSheet() {
+      document.getElementById('cheatsheet-header').innerHTML = `
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">${t('HTML Quick Reference & Tag Glossary', 'HTML Шошгоны Товч Лавлах')}</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">${t('Essential HTML tags, their Mongolian meanings, and one-click examples.', 'Хамгийн түгээмэл HTML шошго, Монгол тайлбар болон шууд турших жишээнүүд.')}</p>
+      `;
+
+      document.getElementById('cheatsheet-thead').innerHTML = `
+        <th class="py-3 px-3">${t('Tag', 'Шошго')}</th>
+        <th class="py-3 px-3">${t('Meaning', 'Утга / Тайлбар')}</th>
+        <th class="py-3 px-3">${t('Example', 'Жишээ')}</th>
+        <th class="py-3 px-3 text-right">${t('Action', 'Үйлдэл')}</th>
+      `;
+
+      document.getElementById('cheatsheet-tbody').innerHTML = CHEAT_SHEET.map((item, idx) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="py-3 px-3 font-mono font-bold text-htmlbrand-700 whitespace-nowrap">${escapeHtml(item.tag)}</td>
+          <td class="py-3 px-3 text-slate-700">
+            ${appState.lang === 'bi'
+              ? `<div class="font-medium">${escapeHtml(item.mn)}</div><div class="text-xs text-slate-500">${escapeHtml(item.en)}</div>`
+              : escapeHtml(t(item.en, item.mn))}
+          </td>
+          <td class="py-3 px-3">
+            <code class="code-font text-xs bg-slate-900 text-amber-300 px-2.5 py-1 rounded-lg inline-block max-w-xs overflow-x-auto align-middle">${escapeHtml(item.example)}</code>
+          </td>
+          <td class="py-3 px-3 text-right">
+            <button onclick="tryCheatSheetItem(${idx})" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-htmlbrand-50 text-htmlbrand-700 hover:bg-htmlbrand-100 transition-all cursor-pointer whitespace-nowrap">
+              ▶ ${t('Try', 'Турших')}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function tryCheatSheetItem(idx) {
+      const item = CHEAT_SHEET[idx];
+      if (item) {
+        loadCodeToSandbox(item.example);
+      }
+    }
+
+    /* =========================================================================
+       12. EDITOR KEYBOARD SHORTCUTS & INITIALIZATION
+       ========================================================================= */
+    window.onload = function () {
+      loadState();
+      applyTheme(appState.theme);
+
+      const editor = document.getElementById('html-editor');
+      editor.value = appState.lastSandboxCode || TEMPLATES[0].code;
+
+      // Auto-run preview with 250ms debounce while typing
+      editor.addEventListener('input', function () {
+        if (!appState.autoRun) return;
+        clearTimeout(autoRunTimer);
+        autoRunTimer = setTimeout(() => {
+          renderPreview();
+        }, 250);
+      });
+
+      // Tab inserts 2 spaces & Ctrl/Cmd+Enter forces preview update
+      editor.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const start = this.selectionStart;
+          const end = this.selectionEnd;
+          this.value = this.value.substring(0, start) + '  ' + this.value.substring(end);
+          this.selectionStart = this.selectionEnd = start + 2;
+        } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          renderPreview();
+        }
+      });
+
+      renderAll();
+      startQuiz();
+      renderPreview();
+    };
+  </script>
+</body>
+</html>
